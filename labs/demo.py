@@ -34,6 +34,9 @@ def run(app):
         for row in database().execute("EXPLAIN QUERY PLAN " + LIST_SQL, (1,)):
             print(row["detail"])
     check("DELETE", "/products/1", 409)
+    check("POST", "/orders", 409, json={"product": 1}, headers={"Idempotency-Key": "order-02"})
+    check("DELETE", "/orders/1", 204)
+    check("DELETE", "/products/1", 204)
     check("POST", "/auth/logout", 204)
     check("GET", "/profiles/1", 401)
     check("POST", "/products", 401, json=product)

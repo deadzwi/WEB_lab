@@ -317,6 +317,32 @@
           }
         }
       }
+    },
+    "/orders/{id}": {
+      "delete": {
+        "summary": "Отменить свой заказ",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Заказ отменён"
+          },
+          "403": {
+            "description": "Чужой заказ"
+          },
+          "404": {
+            "description": "Заказ не найден"
+          }
+        }
+      }
     }
   }
 }

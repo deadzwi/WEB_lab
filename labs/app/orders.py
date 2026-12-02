@@ -32,6 +32,24 @@ def create():
         item = db.execute("SELECT price FROM products WHERE id=?", (data["product"],)).fetchone()
         if item is None:
             abort(404, "Товар не найден")
+        updated = db.execute("UPDATE products SET available=available-1 WHERE id=? AND available>0", (data["product"],))
+        if updated.rowcount == 0:
+            abort(409, "Товар уже забронирован")
         row = db.execute("INSERT INTO orders(buyer,product,price,request_key) VALUES (?,?,?,?)",
                          (buyer, data["product"], item["price"], key))
         return {"id": row.lastrowid}, 201
+
+@orders.delete("/<int:order_id>")
+def cancel(order_id):
+    buyer = current_user()
+    db = database()
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT buyer,product FROM orders WHERE id=?", (order_id,)).fetchone()
+        if row is None:
+            abort(404, "Заказ не найден")
+        if row["buyer"] != buyer:
+            abort(403, "Отменить заказ может только покупатель")
+        db.execute("DELETE FROM orders WHERE id=?", (order_id,))
+        db.execute("UPDATE products SET available=available+1 WHERE id=?", (row["product"],))
+    return "", 204
