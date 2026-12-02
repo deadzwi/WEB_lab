@@ -1,0 +1,5 @@
+POST /products 201 {'id': 1, 'name': 'Монитор', 'price': 18000}
+GET /products/1 200 {'id': 1, 'name': 'Монитор', 'price': 18000}
+PUT /products/1 200 {'id': 1, 'name': 'Монитор', 'price': 17500}
+DELETE /products/1 204 None
+GET /products/1 404 None

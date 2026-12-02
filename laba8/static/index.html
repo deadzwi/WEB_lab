@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Каталог электроники</title><h1>Каталог электроники</h1><ul id="items"></ul><p id="status"></p><script>
+async function load() {
+  const response = await fetch('/products');
+  if (!response.ok) throw Error();
+  const products = await response.json();
+  document.querySelector('#status').textContent = products.length ? '' : 'Каталог пока пуст';
+  for (const product of products) {
+    const row = document.createElement('li');
+    row.textContent = product.name + ' — ' + product.price + ' ₽';
+    document.querySelector('#items').append(row);
+  }
+}
+load().catch(() => document.querySelector('#status').textContent = 'Ошибка загрузки каталога');
+</script></html>
