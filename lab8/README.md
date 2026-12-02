@@ -2,7 +2,7 @@
 
 Для сборки образов API и Nginx нужен **Docker Buildx**. На Windows запусти Docker Desktop и проверь плагин командой `docker buildx version`. Если Docker не распознаёт команду, обнови Docker Desktop. Для Docker Engine в Linux установи плагин Buildx из репозитория Docker для своего дистрибутива и повтори проверку. [Документация Docker Buildx](https://github.com/docker/buildx#installing)
 
-Из папки `labs` выполни `docker compose up --build -d`. Состояние контейнеров показывает `docker compose ps`. Nginx генерирует учебный сертификат при первом запуске. Для просмотра локальной страницы браузер попросит подтвердить доверие к сертификату.
+Из папки `lab8` выполни `docker compose up --build -d`. Состояние контейнеров показывает `docker compose ps`. Nginx генерирует учебный сертификат при первом запуске. Для просмотра локальной страницы браузер попросит подтвердить доверие к сертификату.
 
 ## Проверка через Swagger UI
 
@@ -15,7 +15,7 @@
 
 ## Локальная проверка без Docker
 
-В активном виртуальном окружении Python выполни команды из папки labs.
+В активном виртуальном окружении Python выполни команды из папки lab8.
 
 ```sh
 python -m pip install -r requirements-dev.txt
