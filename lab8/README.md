@@ -1,4 +1,4 @@
-# Запуск и демонстрация
+# Лабораторная работа 8. Nginx и безопасность
 
 Для сборки образов API и Nginx нужен **Docker Buildx**. На Windows запусти Docker Desktop и проверь плагин командой `docker buildx version`. Если Docker не распознаёт команду, обнови Docker Desktop. Для Docker Engine в Linux установи плагин Buildx из репозитория Docker для своего дистрибутива и повтори проверку. [Документация Docker Buildx](https://github.com/docker/buildx#installing)
 
